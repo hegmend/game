@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a121f" />
+    <title>Нічний рейс · Сіра зона</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./css/style.css" />
+    <!--
+      Import map: щоб гра запускалась і без Vite (Live Server, будь-який статичний сервер).
+      Браузер сам не знає, що таке import "three", тому підказуємо, де лежать файли пакетів.
+      Під Vite (npm run dev / build) він ні на що не впливає.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "cannon-es": "./node_modules/cannon-es/dist/cannon-es.js"
+        }
+      }
+    </script>
+    <!-- Точка входу; решта модулів підтягується через import -->
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="glare"></div>
+    <main id="ui"><div class="splash">Завантажуємо карту…</div></main>
+  </body>
+</html>
